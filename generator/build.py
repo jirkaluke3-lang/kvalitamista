@@ -590,6 +590,12 @@ NO_TRANSLATE = re.compile(
     r"|IN—FORM—ARCHITEKTI(?:,\s*s\.r\.o\.)?|Kvalita\s?M[íi]sta|ČKA")
 
 
+# Výchozí odkazy pod patičkou; řádky odkaz_N_text / odkaz_N_url v listu NASTAVENI mají přednost.
+FOOT_LINKS = {
+    3: ("Profil v seznamu ČKA",
+        "https://www.cka.cz/svet-architektury/architekti-a-projekty/seznam-architektu/ing-et-ing-arch-lukes-jiri"),
+}
+
 NOWRAP = re.compile(r"In[—–-]Form[—–-]Architekti", re.I)
 
 
@@ -652,6 +658,8 @@ def page(lang, path, title, desc, body, alternates=True, noindex=None, og_type="
     links = ""
     for i in (1, 2, 3, 4):
         t, u = CFG.get(f"odkaz_{i}_text", ""), CFG.get(f"odkaz_{i}_url", "")
+        if not (t and u) and i in FOOT_LINKS:      # výchozí odkaz, dokud není řádek v listu NASTAVENI
+            t, u = FOOT_LINKS[i]
         if t and u:
             links += f'<a href="{e(u)}">{e(t)}</a>\n'
     return f"""<!doctype html>
