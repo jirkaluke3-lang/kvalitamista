@@ -119,7 +119,7 @@ def num(v, default=999):
         return default
 
 
-CFG = {r.get("klic", ""): r.get("hodnota", "") for r in read_csv("nastaveni") if r.get("klic")}
+CFG = {r.get("klic", "").strip(): (r.get("hodnota", "") or "").strip() for r in read_csv("nastaveni") if (r.get("klic") or "").strip()}
 TEXTS = {r.get("klic", ""): r for r in read_csv("texty") if r.get("klic")}
 LISTS = [r for r in read_csv("seznamy") if yes(r.get("publikovat", "ANO"))]
 OFFER = sorted([r for r in read_csv("nabidka") if yes(r.get("publikovat", "ANO")) and r.get("nazev_cz")],
